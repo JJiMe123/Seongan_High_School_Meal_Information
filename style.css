@@ -1,0 +1,573 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+main {
+    padding: 40px;
+}
+
+.date-selector {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border: 1px solid #e9ecef;
+}
+
+.period-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.period-selector label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 1rem;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.radio-label input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.date-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-selector label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 1.1rem;
+}
+
+#mealDate {
+    padding: 12px 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    min-width: 200px;
+    transition: border-color 0.3s ease;
+}
+
+#mealDate:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+}
+
+#searchBtn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#searchBtn:active {
+    transform: translateY(0);
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.meal-info {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.meal-info .meal-card {
+    max-width: 600px;
+    width: 100%;
+}
+
+.meal-card {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.meal-card h3 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    color: #333;
+    padding: 20px;
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#lunch h3 {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+#dinner h3 {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.meal-content {
+    padding: 25px;
+    line-height: 1.8;
+    color: #495057;
+    font-size: 1rem;
+}
+
+.meal-content.has-menu {
+    color: #212529;
+}
+
+.meal-content .menu-item {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.meal-content .menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item-with-nutrition {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    border-bottom: 1px solid #f8f9fa;
+    gap: 8px;
+}
+
+.menu-item-with-nutrition:last-child {
+    border-bottom: none;
+}
+
+.menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.heart-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    user-select: none;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-btn:hover {
+    background-color: rgba(255, 192, 203, 0.2);
+    transform: scale(1.1);
+}
+
+.heart-btn.favorite {
+    animation: heartBeat 0.3s ease;
+}
+
+.heart-btn.heart-animation {
+    animation: heartPulse 0.3s ease;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.nutrition-info {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nutrition-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nutrition-tag.calories {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+}
+
+.nutrition-tag.carbs {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+}
+
+.nutrition-tag.protein {
+    background: linear-gradient(135deg, #45b7d1, #96c93d);
+}
+
+.nutrition-tag.fat {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+.period-meal-info {
+    margin-top: 30px;
+}
+
+.period-meal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.period-meal-grid h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.day-meal-card {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.day-meal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.day-meal-card h4 {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+    padding: 15px;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.day-meal-card .meal-content {
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.day-nutrition-summary {
+    background: #f8f9fa;
+    padding: 15px;
+    border-top: 1px solid #e9ecef;
+    font-size: 0.85rem;
+}
+
+.day-nutrition-summary h5 {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.day-nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.day-nutrition-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.day-nutrition-label {
+    color: #6c757d;
+}
+
+.day-nutrition-value {
+    font-weight: 600;
+    color: #007bff;
+}
+
+@media (max-width: 1024px) {
+    .period-meal-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+    }
+    
+    .day-meal-card {
+        font-size: 0.85rem;
+    }
+    
+    .day-meal-card h4 {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+    
+    .day-meal-card .meal-content {
+        padding: 15px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .date-selector {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .period-selector {
+        justify-content: center;
+    }
+    
+    .radio-group {
+        justify-content: center;
+    }
+    
+    .date-input-group {
+        justify-content: center;
+    }
+    
+    .period-meal-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .period-meal-grid h2 {
+        font-size: 1.4rem;
+    }
+    
+    #mealDate {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .meal-info {
+        grid-template-columns: 1fr;
+    }
+    
+    main {
+        padding: 20px;
+    }
+    
+    .nutrition-info {
+        justify-content: flex-start;
+    }
+    
+    .nutrition-tag {
+        font-size: 0.75rem;
+        padding: 2px 6px;
+    }
+    
+    .heart-btn {
+        font-size: 1rem;
+        min-width: 28px;
+        height: 28px;
+        padding: 2px 6px;
+    }
+}
+
+.nutrition-summary {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.nutrition-summary h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.nutrition-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #4facfe;
+}
+
+.nutrition-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 1rem;
+}
+
+.nutrition-value {
+    font-weight: 700;
+    color: #007bff;
+    font-size: 1.2rem;
+}
+
+.nutrition-note {
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nutrition-item {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    main {
+        padding: 15px;
+    }
+    
+    .date-selector {
+        padding: 20px;
+    }
+    
+    .nutrition-summary {
+        padding: 20px;
+    }
+    
+    .nutrition-summary h2 {
+        font-size: 1.3rem;
+    }
+}

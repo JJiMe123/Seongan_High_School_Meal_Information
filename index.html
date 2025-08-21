@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성안고등학교 급식정보</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>성안고등학교 급식정보</h1>
+        </header>
+        
+        <main>
+            <div class="date-selector">
+                <div class="period-selector">
+                    <label>조회 기간:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="daily" checked>
+                            일일
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="weekly">
+                            주간
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="monthly">
+                            월간
+                        </label>
+                    </div>
+                </div>
+                <div class="date-input-group">
+                    <label for="mealDate">날짜 선택:</label>
+                    <input type="date" id="mealDate" name="mealDate">
+                </div>
+                <button id="searchBtn">조회하기</button>
+            </div>
+            
+            <div class="loading" id="loading" style="display: none;">
+                <p>급식정보를 불러오는 중...</p>
+            </div>
+            
+            <div class="meal-info" id="mealInfo">
+                <div class="meal-card" id="lunch">
+                    <h3 id="mealTitle">오늘의 급식</h3>
+                    <div class="meal-content" id="lunchContent">급식 정보가 없습니다.</div>
+                </div>
+            </div>
+            
+            <div class="period-meal-info" id="periodMealInfo" style="display: none;">
+                <div class="period-meal-grid" id="periodMealGrid">
+                    <!-- 주간/월간 급식 정보가 여기에 표시됩니다 -->
+                </div>
+            </div>
+            
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <p>급식 정보를 불러오는 중 오류가 발생했습니다.</p>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
